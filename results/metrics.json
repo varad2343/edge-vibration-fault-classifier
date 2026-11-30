@@ -1,0 +1,143 @@
+{
+  "classes": [
+    "healthy",
+    "imbalance",
+    "misalignment",
+    "bearing_outer_race"
+  ],
+  "n_train": 2400,
+  "tests": {
+    "in_range": {
+      "n": 800,
+      "acc_float": 0.98375,
+      "acc_int8": 0.985,
+      "float_int8_agreement": 0.99875,
+      "confusion_int8": [
+        [
+          192,
+          8,
+          0,
+          0
+        ],
+        [
+          3,
+          197,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          199,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          200
+        ]
+      ]
+    },
+    "low_snr": {
+      "n": 800,
+      "acc_float": 0.80875,
+      "acc_int8": 0.80625,
+      "float_int8_agreement": 0.99375,
+      "confusion_int8": [
+        [
+          72,
+          90,
+          1,
+          37
+        ],
+        [
+          0,
+          198,
+          1,
+          1
+        ],
+        [
+          0,
+          9,
+          191,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          184
+        ]
+      ]
+    },
+    "speed_out_of_range": {
+      "n": 800,
+      "acc_float": 0.74375,
+      "acc_int8": 0.7425,
+      "float_int8_agreement": 0.99875,
+      "confusion_int8": [
+        [
+          183,
+          10,
+          7,
+          0
+        ],
+        [
+          20,
+          105,
+          74,
+          1
+        ],
+        [
+          0,
+          93,
+          107,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          199
+        ]
+      ]
+    }
+  },
+  "c_vs_python": {
+    "in_range": {
+      "frames": 800,
+      "features_identical": true,
+      "input_q_identical": true,
+      "logits_identical": true,
+      "class_identical": true
+    },
+    "low_snr": {
+      "frames": 800,
+      "features_identical": true,
+      "input_q_identical": true,
+      "logits_identical": true,
+      "class_identical": true
+    },
+    "speed_out_of_range": {
+      "frames": 800,
+      "features_identical": true,
+      "input_q_identical": true,
+      "logits_identical": true,
+      "class_identical": true
+    }
+  },
+  "cortex_m0plus": {
+    "sizes_bytes": {
+      "text": 1064,
+      "rodata": 5890
+    },
+    "undefined_symbols": [
+      "__aeabi_lasr",
+      "__aeabi_llsl",
+      "__aeabi_llsr",
+      "__aeabi_lmul"
+    ]
+  },
+  "host": "Windows AMD64 / Python 3.12.10"
+}
