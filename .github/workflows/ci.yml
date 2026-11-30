@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc gcc-arm-none-eabi binutils-arm-none-eabi
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Run all tests (ARM compile check is mandatory here)
+        env:
+          REQUIRE_ARM: "1"
+        run: python -m pytest
+      - name: Confirm injected bugs are caught
+        run: python tools/mutation_check.py
