@@ -1,5 +1,7 @@
 # edge-vibration-fault-classifier
 
+![edge-vibration-fault-classifier technical overview](docs/figure.jpg)
+
 Motor vibration fault classification for a small microcontroller, using integer arithmetic from the ADC sample to the class index. The Python integer model and the exported C code agree bit for bit.
 
 > **All data in this project is synthetic.** The signals come from simplified textbook fault signatures generated in `vibfault/signals.py`. No real machine was measured, and the accuracy figures below say nothing about performance on real motors.
